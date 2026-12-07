@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: prims2.0_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: prims2.0_db
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+
+    ports:
+      - 5002:5432
+
+    volumes:
+      - prims2_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  prims2_postgres_data:
